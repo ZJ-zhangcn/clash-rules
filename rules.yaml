@@ -307,7 +307,7 @@ proxy-groups:
 
   # ---- 家宽 ----
   - name: 家宽链式代理
-    <<: *fallback-defaults
+    type: select
     include-all: true
     filter: *FilterResidential
 
