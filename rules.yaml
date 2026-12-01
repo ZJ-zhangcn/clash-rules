@@ -41,8 +41,21 @@ ipv6: true
 # ====================
 # Hosts 配置
 # ====================
-# hosts:
-#   newapi.942645.xyz: 172.64.145.93
+# Mac media-stack 全部域名固定到 tailnet 地址。
+# 必须在这里写死：缺一条时该域名会走真实 DNS（CNAME/fake-ip 路径），
+# 表现为「规则命中 tailscale 节点但 TLS 握手间歇失败」，极难排查。
+# 新增 Mac 服务时，本文件 + rules/clash/Customer-Tailscale.yaml 各加一行。
+hosts:
+  mac.942645.xyz: 100.104.255.12
+  emby.942645.xyz: 100.104.255.12
+  iyuu.942645.xyz: 100.104.255.12
+  moviepilot.942645.xyz: 100.104.255.12
+  openlist.942645.xyz: 100.104.255.12
+  qbittorrent.942645.xyz: 100.104.255.12
+  siyuan.942645.xyz: 100.104.255.12
+  uptime.942645.xyz: 100.104.255.12
+  webdav.942645.xyz: 100.104.255.12
+  hermes-web.942645.xyz: 100.104.255.12
 
 # ====================
 # GeoData 配置
