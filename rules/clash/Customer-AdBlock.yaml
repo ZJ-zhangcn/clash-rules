@@ -9,3 +9,7 @@ payload:
   - DOMAIN-SUFFIX,stripchat.vision
   - DOMAIN-SUFFIX,xhamsterlive.info
   - DOMAIN-SUFFIX,sc7.com
+  # pornhub 广告联盟（站内 ads_batch 接口需响应改写，Clash 做不到，交给 Stash/Loon）
+  - DOMAIN-SUFFIX,trafficjunky.com
+  - DOMAIN-SUFFIX,trafficjunky.net
+  - DOMAIN-SUFFIX,fluxtrck.site
