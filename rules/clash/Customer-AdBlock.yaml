@@ -23,3 +23,7 @@ payload:
   - DOMAIN-SUFFIX,javhd-trk.com
   - DOMAIN-SUFFIX,imasdk.googleapis.com
   - DOMAIN-SUFFIX,2mdn.net
+  # hanime1.me 广告链路（JuicyAds 横幅 + Impact 联盟 + bluetrafficstream 弹窗）
+  - DOMAIN-SUFFIX,jads.co
+  - DOMAIN-SUFFIX,impactserving.com
+  - DOMAIN-SUFFIX,bluetrafficstream.com
