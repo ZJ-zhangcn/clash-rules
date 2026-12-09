@@ -13,3 +13,13 @@ payload:
   - DOMAIN-SUFFIX,trafficjunky.com
   - DOMAIN-SUFFIX,trafficjunky.net
   - DOMAIN-SUFFIX,fluxtrck.site
+  # jable.tv 广告联盟 + Google IMA 视频前贴片（CSS 收空槽只有 Stash/Loon 能做）
+  - DOMAIN-SUFFIX,tapioni.com
+  - DOMAIN-SUFFIX,adxadserv.com
+  - DOMAIN-SUFFIX,magsrv.com
+  - DOMAIN-SUFFIX,labadena.com
+  - DOMAIN-SUFFIX,mnaspm.com
+  - DOMAIN-SUFFIX,zline0.com
+  - DOMAIN-SUFFIX,javhd-trk.com
+  - DOMAIN-SUFFIX,imasdk.googleapis.com
+  - DOMAIN-SUFFIX,2mdn.net
