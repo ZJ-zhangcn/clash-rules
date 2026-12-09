@@ -41,6 +41,7 @@ payload:
 
 | 文件 | Raw |
 | --- | --- |
+| `Customer-AdBlock.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-AdBlock.yaml) |
 | `Customer-Direct.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-Direct.yaml) |
 | `Customer-Proxy-All.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-Proxy-All.yaml) |
 | `Customer-Proxy-DE.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-Proxy-DE.yaml) |
