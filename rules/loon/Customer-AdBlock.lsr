@@ -1,0 +1,28 @@
+# missav.ai 广告 / 弹窗 / 直播引流 / 推广位
+DOMAIN-SUFFIX,greentrafsa.com
+DOMAIN-SUFFIX,mayzaent.com
+DOMAIN-SUFFIX,storagexhd.com
+DOMAIN-SUFFIX,medialhot.shop
+DOMAIN-SUFFIX,javhdhello.com
+DOMAIN-SUFFIX,stripchats.webcam
+DOMAIN-SUFFIX,stripchat.vision
+DOMAIN-SUFFIX,xhamsterlive.info
+DOMAIN-SUFFIX,sc7.com
+# pornhub 广告联盟（站内 ads_batch 接口需响应改写，Clash 做不到，交给 Stash/Loon）
+DOMAIN-SUFFIX,trafficjunky.com
+DOMAIN-SUFFIX,trafficjunky.net
+DOMAIN-SUFFIX,fluxtrck.site
+# jable.tv 广告联盟 + Google IMA 视频前贴片（CSS 收空槽只有 Stash/Loon 能做）
+DOMAIN-SUFFIX,tapioni.com
+DOMAIN-SUFFIX,adxadserv.com
+DOMAIN-SUFFIX,magsrv.com
+DOMAIN-SUFFIX,labadena.com
+DOMAIN-SUFFIX,mnaspm.com
+DOMAIN-SUFFIX,zline0.com
+DOMAIN-SUFFIX,javhd-trk.com
+DOMAIN-SUFFIX,imasdk.googleapis.com
+DOMAIN-SUFFIX,2mdn.net
+# hanime1.me 广告链路（JuicyAds 横幅 + Impact 联盟 + bluetrafficstream 弹窗）
+DOMAIN-SUFFIX,jads.co
+DOMAIN-SUFFIX,impactserving.com
+DOMAIN-SUFFIX,bluetrafficstream.com

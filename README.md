@@ -20,6 +20,7 @@ rules/
     ├── *.stoverride                    # Stash 公共覆写，保持平铺以稳定 Raw URL
     └── sources/loon-plugins.json       # Loon 源插件清单
 scripts/
+├── build-adblock.py                     # 生成通用去广告完整档（两源并集）
 ├── convert-clash-to-loon.py             # Clash YAML → Loon LSR
 └── convert-loon-to-stash.py             # Loon LPX → Stash Override
 .github/workflows/
@@ -42,6 +43,7 @@ payload:
 | 文件 | Raw |
 | --- | --- |
 | `Customer-AdBlock.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-AdBlock.yaml) |
+| `Customer-AdBlock-Full.yaml`（309k 条，两源并集） | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-AdBlock-Full.yaml) |
 | `Customer-Direct.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-Direct.yaml) |
 | `Customer-Proxy-All.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-Proxy-All.yaml) |
 | `Customer-Proxy-DE.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-Proxy-DE.yaml) |
@@ -87,6 +89,7 @@ IP-CIDR,1.1.1.1/32
 
 | 文件 | Raw |
 | --- | --- |
+| `Customer-AdBlock-Full.lsr`（309k 条，两源并集） | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-AdBlock-Full.lsr) |
 | `Customer-Direct.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Direct.lsr) |
 | `Customer-Proxy-All.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Proxy-All.lsr) |
 | `Customer-Proxy-DE.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Proxy-DE.lsr) |
@@ -95,6 +98,29 @@ IP-CIDR,1.1.1.1/32
 | `Customer-Proxy-US.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Proxy-US.lsr) |
 | `Customer-Proxy-USGT.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Proxy-USGT.lsr) |
 | `DNS.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/DNS.lsr) |
+
+### 通用去广告（域名级，_不针对单个 App_）
+
+`Customer-AdBlock-Full` 由 `scripts/build-adblock.py` 从 [anti-AD](https://github.com/privacy-protection-tools/anti-AD)
+与 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 两源**并集**生成，
+拦广告联盟、统计上报与广告 SDK 域名。纯域名规则，**不需要证书**。
+
+Loon → 配置 → 规则 → 规则集 → 添加（策略写在行末）：
+
+```text
+https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-AdBlock-Full.lsr,REJECT
+```
+
+Mihomo / Clash Verge → 规则集 → 添加：
+
+```text
+https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-AdBlock-Full.yaml
+```
+
+已知上限：自有域名下的广告位拦不掉（需 MITM + 响应改写，见 `rules/stash/`）；开屏素材有缓存，先清 App 缓存再测。
+误拦时在本地规则最前面加 `DOMAIN-SUFFIX,域名,DIRECT`（本地规则优先级最高）。
+
+更新：`python3 scripts/build-adblock.py`（在 `scripts/convert-clash-to-loon.py` 之前跑，后者会把 yaml 转成 lsr）。
 
 ## Stash 覆写
 
