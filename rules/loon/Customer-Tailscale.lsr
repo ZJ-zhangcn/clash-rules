@@ -1,3 +1,12 @@
-# 裸 tailnet IP（无域名、无法被 sniff）时走 tailscale 节点。
-# 有公网 A/AAAA 的域名都走 Customer-Direct，见该文件。
+# 家庭内网服务：域名与裸 tailnet IP 全部走 tailscale 节点。
+# 这些域名的 A 记录是 100.104.255.12（CGNAT），只有 tailnet 侧可达。
+DOMAIN,mac.942645.xyz
+DOMAIN,emby.942645.xyz
+DOMAIN,iyuu.942645.xyz
+DOMAIN,moviepilot.942645.xyz
+DOMAIN,openlist.942645.xyz
+DOMAIN,qbittorrent.942645.xyz
+DOMAIN,siyuan.942645.xyz
+DOMAIN,webdav.942645.xyz
+DOMAIN,hermes-web.942645.xyz
 IP-CIDR,100.64.0.0/10,no-resolve
