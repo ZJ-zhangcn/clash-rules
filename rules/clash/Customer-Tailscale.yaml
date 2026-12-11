@@ -1,15 +1,7 @@
-# 家庭内网服务：emby 等域名的 A 记录指向 tailnet 地址 100.104.255.12，
-# 这些域名必须交给 Stash 的 tailscale 节点，DIRECT 无法路由。
-# mac.942645.xyz 例外：有公网 AAAA，走 Customer-Direct。
+# 家庭内网服务：仅保留没有公网 AAAA 的域名与裸 tailnet IP。
+# 其余 mac 服务已有 DDNS 维护的 AAAA，走 Customer-Direct 启用 IPv6 直连。
 payload:
   # 直连 tailnet IP（无域名、无法被 sniff）时也要走 tailscale 节点
   - IP-CIDR,100.64.0.0/10,no-resolve
-  - DOMAIN,emby.942645.xyz
-  - DOMAIN,iyuu.942645.xyz
-  - DOMAIN,moviepilot.942645.xyz
-  - DOMAIN,openlist.942645.xyz
-  - DOMAIN,qbittorrent.942645.xyz
-  - DOMAIN,siyuan.942645.xyz
+  # 无 AAAA，只能走 TS
   - DOMAIN,uptime.942645.xyz
-  - DOMAIN,webdav.942645.xyz
-  - DOMAIN,hermes-web.942645.xyz

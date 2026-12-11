@@ -41,22 +41,11 @@ ipv6: true
 # ====================
 # Hosts 配置
 # ====================
-# Mac media-stack 全部域名固定到 tailnet 地址。
-# 必须在这里写死：缺一条时该域名会走真实 DNS（CNAME/fake-ip 路径），
-# 表现为「规则命中 tailscale 节点但 TLS 握手间歇失败」，极难排查。
-# 新增 Mac 服务时，本文件 + rules/clash/Customer-Tailscale.yaml 各加一行。
-# mac.942645.xyz 例外：不写 hosts，让它走真实 DNS（A=100.x 来自 Cloudflare 本身，
-# AAAA=240e: 公网 v6），同时列入 fake-ip-filter 见下方 dns 段。
+# 只有没有 AAAA 的域名才固定到 tailnet 地址。
+# 有公网 AAAA 的 Mac 服务走真实 DNS + Customer-Direct，见下方 fake-ip-filter。
 hosts:
-  emby.942645.xyz: 100.104.255.12
-  iyuu.942645.xyz: 100.104.255.12
-  moviepilot.942645.xyz: 100.104.255.12
-  openlist.942645.xyz: 100.104.255.12
-  qbittorrent.942645.xyz: 100.104.255.12
-  siyuan.942645.xyz: 100.104.255.12
+  # uptime 没有 AAAA，只能走 tailnet
   uptime.942645.xyz: 100.104.255.12
-  webdav.942645.xyz: 100.104.255.12
-  hermes-web.942645.xyz: 100.104.255.12
 
 # ====================
 # GeoData 配置
@@ -115,8 +104,16 @@ dns:
     - "119.29.29.29"
   fake-ip-range: 198.18.0.0/16
   fake-ip-filter:
-    # mac.942645.xyz 需要真实 AAAA 才能走公网 IPv6 直连
+    # Mac 服务域名需要真实 AAAA 才能走公网 IPv6 直连（fake-ip 只造 v4）
     - "mac.942645.xyz"
+    - "emby.942645.xyz"
+    - "iyuu.942645.xyz"
+    - "moviepilot.942645.xyz"
+    - "openlist.942645.xyz"
+    - "qbittorrent.942645.xyz"
+    - "siyuan.942645.xyz"
+    - "webdav.942645.xyz"
+    - "hermes-web.942645.xyz"
     - "geosite:private"
     - "geosite:cn"
     - "geosite:google-cn"
