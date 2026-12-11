@@ -87,6 +87,19 @@ tun:
 # 进程规则需要显式启用进程识别；Docker Desktop 出站在 Mihomo 中表现为此宿主进程。
 find-process-mode: strict
 
+# Mac 服务：A 记录是 tailnet 地址，必须钉死，否则 ts 出站无法路由到公网地址。
+hosts:
+  mac.942645.xyz: 100.104.255.12
+  emby.942645.xyz: 100.104.255.12
+  iyuu.942645.xyz: 100.104.255.12
+  moviepilot.942645.xyz: 100.104.255.12
+  openlist.942645.xyz: 100.104.255.12
+  qbittorrent.942645.xyz: 100.104.255.12
+  siyuan.942645.xyz: 100.104.255.12
+  webdav.942645.xyz: 100.104.255.12
+  hermes-web.942645.xyz: 100.104.255.12
+
+
 # ====================
 # DNS 配置
 # ====================
@@ -101,16 +114,7 @@ dns:
     - "119.29.29.29"
   fake-ip-range: 198.18.0.0/16
   fake-ip-filter:
-    # Mac 服务域名需要真实 AAAA 才能走公网 IPv6 直连（fake-ip 只造 v4）
-    - "mac.942645.xyz"
-    - "emby.942645.xyz"
-    - "iyuu.942645.xyz"
-    - "moviepilot.942645.xyz"
-    - "openlist.942645.xyz"
-    - "qbittorrent.942645.xyz"
-    - "siyuan.942645.xyz"
-    - "webdav.942645.xyz"
-    - "hermes-web.942645.xyz"
+    # uptime 走公网 A（154.21.199.36），需真实解析；Mac 9 个域名走 hosts 钉死 tailnet
     # uptime 走公网 A（154.21.199.36），也需真实解析
     - "uptime.942645.xyz"
     - "geosite:private"
