@@ -1,7 +1,4 @@
-# 家庭内网服务：仅保留没有公网 AAAA 的域名与裸 tailnet IP。
-# 其余 mac 服务已有 DDNS 维护的 AAAA，走 Customer-Direct 启用 IPv6 直连。
+# 裸 tailnet IP（无域名、无法被 sniff）时走 tailscale 节点。
+# 有公网 A/AAAA 的域名都走 Customer-Direct，见该文件。
 payload:
-  # 直连 tailnet IP（无域名、无法被 sniff）时也要走 tailscale 节点
   - IP-CIDR,100.64.0.0/10,no-resolve
-  # 无 AAAA，只能走 TS
-  - DOMAIN,uptime.942645.xyz
