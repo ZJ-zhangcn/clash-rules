@@ -45,8 +45,9 @@ ipv6: true
 # 必须在这里写死：缺一条时该域名会走真实 DNS（CNAME/fake-ip 路径），
 # 表现为「规则命中 tailscale 节点但 TLS 握手间歇失败」，极难排查。
 # 新增 Mac 服务时，本文件 + rules/clash/Customer-Tailscale.yaml 各加一行。
+# mac.942645.xyz 例外：不写 hosts，让它走真实 DNS（A=100.x 来自 Cloudflare 本身，
+# AAAA=240e: 公网 v6），同时列入 fake-ip-filter 见下方 dns 段。
 hosts:
-  mac.942645.xyz: 100.104.255.12
   emby.942645.xyz: 100.104.255.12
   iyuu.942645.xyz: 100.104.255.12
   moviepilot.942645.xyz: 100.104.255.12
@@ -114,6 +115,8 @@ dns:
     - "119.29.29.29"
   fake-ip-range: 198.18.0.0/16
   fake-ip-filter:
+    # mac.942645.xyz 需要真实 AAAA 才能走公网 IPv6 直连
+    - "mac.942645.xyz"
     - "geosite:private"
     - "geosite:cn"
     - "geosite:google-cn"
