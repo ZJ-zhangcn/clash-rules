@@ -1,6 +1,14 @@
 payload:
-  # mac.942645.xyz 有公网 AAAA（DDNS 维护），走直连让 ip-mode=dual 生效
+  # Mac 服务域名均有 DDNS 维护的公网 AAAA，走直连让 ip-mode=dual 生效
   - DOMAIN,mac.942645.xyz
+  - DOMAIN,emby.942645.xyz
+  - DOMAIN,iyuu.942645.xyz
+  - DOMAIN,moviepilot.942645.xyz
+  - DOMAIN,openlist.942645.xyz
+  - DOMAIN,qbittorrent.942645.xyz
+  - DOMAIN,siyuan.942645.xyz
+  - DOMAIN,webdav.942645.xyz
+  - DOMAIN,hermes-web.942645.xyz
   - DOMAIN-SUFFIX,muyuan.do
   - DOMAIN,dongman.theluyuan.com
   - DOMAIN-SUFFIX,h-e.top
