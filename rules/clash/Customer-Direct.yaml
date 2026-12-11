@@ -1,4 +1,6 @@
 payload:
+  # mac.942645.xyz 有公网 AAAA（DDNS 维护），走直连让 ip-mode=dual 生效
+  - DOMAIN,mac.942645.xyz
   - DOMAIN-SUFFIX,muyuan.do
   - DOMAIN,dongman.theluyuan.com
   - DOMAIN-SUFFIX,h-e.top
