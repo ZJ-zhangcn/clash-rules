@@ -41,11 +41,8 @@ ipv6: true
 # ====================
 # Hosts 配置
 # ====================
-# 只有没有 AAAA 的域名才固定到 tailnet 地址。
-# 有公网 AAAA 的 Mac 服务走真实 DNS + Customer-Direct，见下方 fake-ip-filter。
-hosts:
-  # uptime 没有 AAAA，只能走 tailnet
-  uptime.942645.xyz: 100.104.255.12
+# 所有 942645.xyz 服务都有公网记录（A 或 AAAA），不再需要 hosts 固定到 tailnet。
+# 走真实 DNS + Customer-Direct，见下方 fake-ip-filter。
 
 # ====================
 # GeoData 配置
@@ -114,6 +111,8 @@ dns:
     - "siyuan.942645.xyz"
     - "webdav.942645.xyz"
     - "hermes-web.942645.xyz"
+    # uptime 走公网 A（154.21.199.36），也需真实解析
+    - "uptime.942645.xyz"
     - "geosite:private"
     - "geosite:cn"
     - "geosite:google-cn"
