@@ -4,9 +4,9 @@
 # 更多插件可前往 https://hub.kelee.one 安装
 
 [General]
-ip-mode = prefer-v4
+ip-mode = dual
 ipv6-vif = auto
-dns-server = 223.5.5.5,119.29.29.29
+dns-server = system,223.5.5.5,119.29.29.29
 doh-server = https://doh.pub/dns-query,https://dns.alidns.com/dns-query
 hijack-dns = *:53
 real-ip = *.apple.com,*.icloud.com
@@ -95,14 +95,17 @@ https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/DNS.lsr
 https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Proxy-All.lsr, policy=兜底后备策略, tag=Customer-Proxy-All.lsr, enabled=true
 https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Proxy-HK.lsr, policy=香港时延优选, tag=Customer-Proxy-HK.lsr, enabled=true
 https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Direct.lsr, policy=DIRECT, tag=Customer-Direct.lsr, enabled=true
-https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/refs/heads/main/rules/loon/Customer-Proxy-US.lsr, policy=家宽链式代理, tag=Customer-Proxy-US.lsr, enabled=true
+https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/refs/heads/main/rules/loon/Customer-Proxy-US.lsr, policy=美国自建, tag=Customer-Proxy-US.lsr, enabled=true
 https://rule.kelee.one/Loon/Apple.lsr, policy=DIRECT, tag=Apple.lsr, enabled=true
-https://rule.kelee.one/Loon/Google.lsr, policy=AI, tag=Google.lsr, enabled=true
-https://rule.kelee.one/Loon/GitHub.lsr, policy=兜底后备策略, tag=GitHub.lsr, enabled=true
 https://rule.kelee.one/Loon/YouTube.lsr, policy=兜底后备策略, tag=YouTube.lsr, enabled=true
+https://rule.kelee.one/Loon/Google.lsr, policy=AI, tag=Google.lsr, enabled=true
+https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Loon/Netflix/Netflix.list, policy=香港时延优选, tag=Netflix.lsr, enabled=true
+https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Loon/Spotify/Spotify.list, policy=美国自建, tag=Spotify.lsr, enabled=true
+https://rule.kelee.one/Loon/GitHub.lsr, policy=美国自建, tag=GitHub.lsr, enabled=true
 https://rule.kelee.one/Loon/Telegram.lsr, policy=兜底后备策略, tag=Telegram, enabled=true
 https://kelee.one/Tool/Loon/Lsr/TikTok.lsr, policy=美国自建, tag=TikTok, enabled=true
 https://kelee.one/Tool/Loon/Lsr/AI.lsr, policy=AI, tag=AI, enabled=true
+https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Loon/PayPal/PayPal.list, policy=家宽手动策略, tag=PayPal.lsr, enabled=true
 https://kelee.one/Tool/Loon/Lsr/SpeedtestInternational.lsr, policy=全球手动策略, tag=Speedtest Intl, enabled=true
 https://kelee.one/Tool/Loon/Lsr/LAN_SPLITTER.lsr, policy=DIRECT, tag=LAN, enabled=true
 https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=CN REGION, enabled=true
@@ -116,13 +119,14 @@ ssid:PHICOMM_5G = server:10.0.0.1
 [Script]
 
 [Plugin]
+https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.plugin, enabled=true
+https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freshippo.plugin, enabled=true
 https://zj-zhangcn.github.io/Stash-AdBlock/plugins/WeChat.lpx, enabled=true
 https://zj-zhangcn.github.io/Stash-AdBlock/plugins/YouTube.lpx, enabled=true
 https://zj-zhangcn.github.io/Stash-AdBlock/plugins/ChinaUnicom.lpx, enabled=true
 https://zj-zhangcn.github.io/Stash-AdBlock/plugins/ChinaTelecom.lpx, enabled=true
 https://zj-zhangcn.github.io/Stash-AdBlock/plugins/Xianyu.lpx, enabled=true
 https://zj-zhangcn.github.io/Stash-AdBlock/plugins/TopWidgets.lpx, enabled=true
-https://zj-zhangcn.github.io/Stash-AdBlock/plugins/Taobao.lpx, enabled=true
 https://zj-zhangcn.github.io/Stash-AdBlock/plugins/SMZDM.lpx, enabled=true
 https://zj-zhangcn.github.io/Stash-AdBlock/plugins/QQKSong.lpx, enabled=true
 https://zj-zhangcn.github.io/Stash-AdBlock/plugins/Pornhub.lpx, enabled=true
@@ -132,7 +136,6 @@ https://zj-zhangcn.github.io/Stash-AdBlock/plugins/Meituan.lpx, enabled=true
 https://zj-zhangcn.github.io/Stash-AdBlock/plugins/Jable.lpx, enabled=true
 https://zj-zhangcn.github.io/Stash-AdBlock/plugins/JD.lpx, enabled=true
 https://zj-zhangcn.github.io/Stash-AdBlock/plugins/Hongguo.lpx, enabled=true
-https://zj-zhangcn.github.io/Stash-AdBlock/plugins/Hema.lpx, enabled=true
 https://zj-zhangcn.github.io/Stash-AdBlock/plugins/Hanime.lpx, enabled=true
 https://zj-zhangcn.github.io/Stash-AdBlock/plugins/DragonRead.lpx, enabled=true
 https://zj-zhangcn.github.io/Stash-AdBlock/plugins/Douyin.lpx, enabled=true
