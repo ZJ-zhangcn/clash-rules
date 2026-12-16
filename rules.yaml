@@ -41,8 +41,8 @@ ipv6: true
 # ====================
 # Hosts 配置
 # ====================
-# 所有 942645.xyz 服务都有公网记录（A 或 AAAA），不再需要 hosts 固定到 tailnet。
-# 走真实 DNS + Customer-Direct，见下方 fake-ip-filter。
+# Mac 服务通过 hosts 钉到 tailnet 地址（必须走 ts 出站）；其余 942645.xyz 子域不钉 hosts。
+# uptime 需要真实解析，见下方 fake-ip-filter。
 
 # ====================
 # GeoData 配置
@@ -115,7 +115,6 @@ dns:
   fake-ip-range: 198.18.0.0/16
   fake-ip-filter:
     # uptime 走公网 A（154.21.199.36），需真实解析；Mac 9 个域名走 hosts 钉死 tailnet
-    # uptime 走公网 A（154.21.199.36），也需真实解析
     - "uptime.942645.xyz"
     - "geosite:private"
     - "geosite:cn"
@@ -182,22 +181,11 @@ profile:
 FilterHK: &FilterHK "^(?=.*((?i)港|HK|HKG|Hong(?:Kong)?))(?!.*((?i)回国|校园|游戏|GAME|自建)).*$"
 FilterTW: &FilterTW "^(?=.*((?i)台|TW|TWN|Tai(?:wan)?))(?!.*((?i)回国|校园|游戏|GAME)).*$"
 FilterJP: &FilterJP "^(?=.*((?i)日|JP|JPN|Japan))(?!.*((?i)回国|校园|游戏|GAME|自建)).*$"
-FilterKR: &FilterKR "^(?=.*((?i)韩|KR|KOR|Korea))(?!.*((?i)回国|校园|游戏|GAME)).*$"
 FilterSG: &FilterSG "^(?=.*((?i)新|SG|SGP|Singapore))(?!.*((?i)回国|校园|游戏|GAME)).*$"
 FilterUS: &FilterUS "^(?=.*((?i)美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|US|USA|United(?:\\s)?States))(?!.*((?i)回国|校园|游戏|GAME|自建|美国-三网精品|美国-zgo)).*$"
-FilterUK: &FilterUK "^(?=.*((?i)英|UK|GBR|United(?:\\s)?Kingdom|伦敦))(?!.*((?i)回国|校园|游戏|GAME)).*$"
-FilterFR: &FilterFR "^(?=.*((?i)法|FR|FRA|France))(?!.*((?i)回国|校园|游戏|GAME)).*$"
-FilterDE: &FilterDE "^(?=.*((?i)德|DE|DEU|Germany))(?!.*((?i)回国|校园|游戏|GAME|自建)).*$"
 FilterAll: &FilterAll "^(?=.*(.))(?!.*((?i)群|邀请|返利|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic|\\d{4}-\\d{2}-\\d{2}|\\dG)).*$"
 FilterResidential: &FilterResidential "^.*(?i)(自建家宽).*$"
 FilterUSZJ: &FilterUSZJ "^(?=.*(?:美国-自建))(?!.*(?:回国|校园|游戏|GAME|美国-自建1-zgo-http|美国-自建2)).*$"
-FilterUSGTZJ: &FilterUSGTZJ "^(?=.*(?:美国-自建-gate))(?!.*(?:回国|校园|游戏|GAME)).*$"
-FilterSGZJ: &FilterSGZJ "^(?=.*(?:新国-自建-))(?!.*(?:回国|校园|游戏|GAME)).*$"
-FilterHKZJ: &FilterHKZJ "^(?=.*\\b香港-自建)(?!.*((?i)回国|校园|游戏|GAME)).*$"
-FilterJPZJ: &FilterJPZJ "^(?=.*\\b日本-自建)(?!.*((?i)回国|校园|游戏|GAME)).*$"
-FilterTEQZJ: &FilterTEQZJ "^(?=.*\\b土耳其-自建)(?!.*((?i)回国|校园|游戏|GAME)).*$"
-FilterMOZJ: &FilterMOZJ "^(?=.*\\b澳门-自建)(?!.*((?i)回国|校园|游戏|GAME)).*$"
-FilterDEZJ: &FilterDEZJ "^(?=.*\\b德国-自建)(?!.*((?i)回国|校园|游戏|GAME)).*$"
 FilterTRZJ: &FilterTRZJ "^(?=.*\\b土耳其-自建)(?!.*((?i)回国|校园|游戏|GAME)).*$"
 
 # ====================
@@ -228,37 +216,21 @@ Fallback_Defaults: &fallback-defaults
 # ====================
 # 策略组
 # ====================
-# 定义正则表达式常量以便复用（YAML不支持变量，此处为逻辑示意，实际需在每组中写明）
-# INFO_REGEX: (?i)群|邀请|返利|官网|官方|网址|订阅|购买|续费|剩余|到期|过期|流量|备用|邮箱|客服|联系|工单|倒卖|防止|梯子|tg|telegram|电报|发布|重置
-# HK_REGEX: (?i)港|hk|hkg|hong ?kong
-
 proxy-groups:
   # ---- 核心出口组 ----
   - name: 全部
-    # type: select
     <<: *fallback-defaults
     proxies:
-      # - 日本自建
-      # - 新国自建
-      # - 香港自建
       - 美国自建
-      # - 家宽链式代理
       - 新国自动策略
       - 日本自动策略
       - 土耳其自建
-      # - 香港自动策略
-      # - 美国自建GT
-      # - 德国自建
-      # - 台湾自动策略
-      # - 美国自动策略
-      # - 韩国自动策略
 
   - name: AI
     <<: *fallback-defaults
     proxies:
       - 家宽链式代理
       - 美国自建
-      # - 日本自建
       - 全部
 
   - name: 服务器
@@ -272,46 +244,10 @@ proxy-groups:
     include-all: true
     filter: *FilterUSZJ
 
-  # - name: 美国自建GT
-  #   <<: *fallback-defaults
-  #   include-all: true
-  #   filter: *FilterUSGTZJ
-
-  - name: 德国自建
-    <<: *fallback-defaults
-    include-all: true
-    filter: *FilterDEZJ
-
-  # - name: 新国自建
-  #   <<: *fallback-defaults
-  #   include-all: true
-  #   filter: *FilterSGZJ
-
-  - name: 香港自建
-    # type: select
-    <<: *fallback-defaults
-    include-all: true
-    filter: *FilterHKZJ
-
-  - name: 日本自建
-    <<: *fallback-defaults
-    include-all: true
-    filter: *FilterJPZJ
-
   - name: 土耳其自建
     <<: *fallback-defaults
     include-all: true
     filter: *FilterTRZJ
-
-  # - name: 澳门自建
-  #   <<: *fallback-defaults
-  #   include-all: true
-  #   filter: *FilterMOZJ
-
-  # - name: 土耳其自建
-  #   <<: *fallback-defaults
-  #   include-all: true
-  #   filter: *FilterTEQZJ
 
   - name: 游戏选择
     type: select
@@ -356,22 +292,6 @@ proxy-groups:
   - name: 台湾自动策略
     <<: *url-test-defaults
     filter: *FilterTW
-
-  # - name: 韩国自动策略
-  #   <<: *url-test-defaults
-  #   filter: *FilterKR
-
-  # - name: 英国自动策略
-  #   <<: *url-test-defaults
-  #   filter: *FilterUK
-
-  # - name: 法国自动策略
-  #   <<: *url-test-defaults
-  #   filter: *FilterFR
-
-  # - name: 德国自动策略
-  #   <<: *url-test-defaults
-  #   filter: *FilterDE
 
 # ====================
 # 规则提供者
