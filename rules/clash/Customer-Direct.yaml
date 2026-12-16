@@ -4,7 +4,6 @@ payload:
   - DOMAIN-SUFFIX,muyuan.do
   - DOMAIN,dongman.theluyuan.com
   - DOMAIN-SUFFIX,h-e.top
-  - DOMAIN,bees.fswork.cc
   - DOMAIN-SUFFIX,netcup.com
   - DOMAIN-SUFFIX,942645.xyz
   # Tailscale 香港 DERP：必须直连，走代理会绕日本再回香港
