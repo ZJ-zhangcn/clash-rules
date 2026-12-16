@@ -46,11 +46,8 @@ payload:
 | `Customer-AdBlock-Full.yaml`（309k 条，两源并集） | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-AdBlock-Full.yaml) |
 | `Customer-Direct.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-Direct.yaml) |
 | `Customer-Proxy-All.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-Proxy-All.yaml) |
-| `Customer-Proxy-DE.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-Proxy-DE.yaml) |
 | `Customer-Proxy-HK.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-Proxy-HK.yaml) |
-| `Customer-Proxy-JP.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-Proxy-JP.yaml) |
 | `Customer-Proxy-US.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-Proxy-US.yaml) |
-| `Customer-Proxy-USGT.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-Proxy-USGT.yaml) |
 | `Customer-Tailscale.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-Tailscale.yaml) |
 | `DNS.yaml` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/DNS.yaml) |
 
@@ -92,11 +89,8 @@ IP-CIDR,1.1.1.1/32
 | `Customer-AdBlock-Full.lsr`（309k 条，两源并集） | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-AdBlock-Full.lsr) |
 | `Customer-Direct.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Direct.lsr) |
 | `Customer-Proxy-All.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Proxy-All.lsr) |
-| `Customer-Proxy-DE.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Proxy-DE.lsr) |
 | `Customer-Proxy-HK.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Proxy-HK.lsr) |
-| `Customer-Proxy-JP.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Proxy-JP.lsr) |
 | `Customer-Proxy-US.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Proxy-US.lsr) |
-| `Customer-Proxy-USGT.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Proxy-USGT.lsr) |
 | `DNS.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/DNS.lsr) |
 
 ### 通用去广告（域名级，_不针对单个 App_）
