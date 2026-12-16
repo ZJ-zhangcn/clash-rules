@@ -18,8 +18,4 @@ payload:
   - DOMAIN-SUFFIX,mypt.cc
   - DOMAIN-KEYWORD,shanghailife
   - DOMAIN-KEYWORD,spdblife
-  # Apple
-  - DOMAIN-SUFFIX,apple.com
-  - DOMAIN-SUFFIX,icloud.com
-  - DOMAIN-SUFFIX,icloud-content.com
   - DOMAIN-SUFFIX,oaiod.com
