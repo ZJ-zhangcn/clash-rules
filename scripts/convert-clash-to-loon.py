@@ -43,6 +43,10 @@ def main() -> None:
     LOON_DIR.mkdir(parents=True, exist_ok=True)
     files = sorted(p for p in CLASH_DIR.iterdir() if p.is_file() and p.suffix.lower() in {".yaml", ".yml", ".ymal"})
     for src in files:
+        # AdBlock-Full 是 domain 规则集（+.domain），`.lsr` 已由 build-adblock.py 生成，不能按 classical 转换
+        if src.name == "Customer-AdBlock-Full.yaml":
+            print(f"skip {src.relative_to(ROOT)} (domain 规则集，lsr 由 build-adblock.py 生成)")
+            continue
         content = convert_text(src.read_text(encoding="utf-8"))
         dst = LOON_DIR / f"{src.stem}.lsr"
         dst.write_text(content, encoding="utf-8")

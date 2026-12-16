@@ -111,7 +111,7 @@ Loon → 配置 → 规则 → 规则集 → 添加（策略写在行末）：
 https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-AdBlock-Full.lsr,REJECT
 ```
 
-Mihomo / Clash Verge → 规则集 → 添加：
+Mihomo / Clash Verge → 规则集 → 添加（行为选 `domain`）：
 
 ```text
 https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Customer-AdBlock-Full.yaml
@@ -120,7 +120,7 @@ https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/clash/Custom
 已知上限：自有域名下的广告位拦不掉（需 MITM + 响应改写，见 `rules/stash/`）；开屏素材有缓存，先清 App 缓存再测。
 误拦时在本地规则最前面加 `DOMAIN-SUFFIX,域名,DIRECT`（本地规则优先级最高）。
 
-更新：`python3 scripts/build-adblock.py`（在 `scripts/convert-clash-to-loon.py` 之前跑，后者会把 yaml 转成 lsr）。
+更新：`python3 scripts/build-adblock.py`（同时生成 Clash domain 规则集与 Loon `.lsr`；`convert-clash-to-loon.py` 会跳过 AdBlock-Full，避免覆盖其 `.lsr`）。
 
 ## Stash 覆写
 

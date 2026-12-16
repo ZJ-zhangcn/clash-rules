@@ -6,7 +6,7 @@
   blackmatrix7  https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Advertising/Advertising_Domain.list
 
 产物取两源**并集**，只做去重、格式转换、脏数据过滤和业务域白名单：
-  rules/clash/Customer-AdBlock-Full.yaml   Clash classical payload
+  rules/clash/Customer-AdBlock-Full.yaml   Clash/Stash domain 规则集（behavior: domain）
   rules/loon/Customer-AdBlock-Full.lsr     Loon 规则集（不带策略，订阅行写 REJECT）
 
 用法：python3 scripts/build-adblock.py
@@ -94,7 +94,8 @@ def version_of(texts: dict) -> str:
 
 
 def write_clash(path: Path, domains, header: list) -> int:
-    lines = [f"  # {h}" for h in header] + [f"  - DOMAIN-SUFFIX,{d}" for d in sorted(domains)]
+    """Stash/Mihomo domain 类型规则集（behavior: domain），条目为 +.domain。"""
+    lines = [f"  # {h}" for h in header] + [f'  - "+.{d}"' for d in sorted(domains)]
     path.write_text("payload:\n" + "\n".join(lines) + "\n", encoding="utf-8")
     return len(domains)
 
