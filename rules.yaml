@@ -117,6 +117,7 @@ dns:
     # uptime 走公网 A（154.21.199.36），需真实解析；Mac 9 个域名走 hosts 钉死 tailnet
     - "uptime.942645.xyz"
     - "geosite:private"
+    - "geosite:apple"
     - "geosite:cn"
     - "geosite:google-cn"
     - "geosite:synology"
@@ -307,12 +308,12 @@ rule-providers:
     url: "https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/refs/heads/main/rules/clash/DNS.yaml"
   Customer-AdBlock:
     type: http
-    behavior: classical
+    behavior: domain
     interval: 3600
     format: yaml
     proxy: 全部
-    path: ./rules/clash/Customer-AdBlock.yaml
-    url: "https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/refs/heads/main/rules/clash/Customer-AdBlock.yaml"
+    path: ./rules/clash/Customer-AdBlock-Full.yaml
+    url: "https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/refs/heads/main/rules/clash/Customer-AdBlock-Full.yaml"
   Customer-Direct:
     type: http
     behavior: classical
@@ -345,6 +346,54 @@ rule-providers:
     proxy: 全部
     path: ./rules/clash/Customer-Proxy-US.yaml
     url: "https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/refs/heads/main/rules/clash/Customer-Proxy-US.yaml"
+  apple:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: 全部
+    path: ./rules/clash/apple.mrs
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs"
+  ai:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: 全部
+    path: ./rules/clash/ai.mrs
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs"
+  netflix:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: 全部
+    path: ./rules/clash/netflix.mrs
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/netflix.mrs"
+  spotify:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: 全部
+    path: ./rules/clash/spotify.mrs
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/spotify.mrs"
+  telegram:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: 全部
+    path: ./rules/clash/telegram.mrs
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.mrs"
+  tiktok:
+    type: http
+    behavior: classical
+    interval: 86400
+    format: yaml
+    proxy: 全部
+    path: ./rules/clash/tiktok.yaml
+    url: "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TikTok/TikTok.yaml"
   # WeChat:
   #   type: http
   #   behavior: classical
@@ -442,7 +491,7 @@ rules:
   - RULE-SET,Customer-Proxy-All,全部
   - RULE-SET,Customer-Proxy-HK,香港自动策略
   - RULE-SET,Customer-Direct,DIRECT
-  - RULE-SET,Customer-Proxy-US,家宽链式代理
+  - RULE-SET,Customer-Proxy-US,美国自建
 
   # 直连分流
   - GEOSITE,private,DIRECT
@@ -450,24 +499,24 @@ rules:
   - GEOSITE,google-cn,DIRECT
   - GEOSITE,synology,DIRECT
   - DOMAIN-SUFFIX,sharepoint.com,DIRECT
+  - RULE-SET,apple,DIRECT
 
   # 服务分流
+  - RULE-SET,ai,AI
   - RULE-SET,SpeedtestIntl,Speedtest国际
   - RULE-SET,Game,游戏选择
-  - RULE-SET,Disney,美国自建
   - RULE-SET,YouTube,全部
+  - RULE-SET,netflix,香港自动策略
+  - RULE-SET,Disney,美国自建
+  - RULE-SET,spotify,美国自建
+  - RULE-SET,telegram,全部
+  - RULE-SET,tiktok,美国自建
+  - RULE-SET,GitHub,美国自建
   - RULE-SET,Google,AI
   - RULE-SET,Bahamut,台湾自动策略
-  - RULE-SET,GitHub,全部
   - RULE-SET,PayPal,家宽链式代理
   # - RULE-SET,WeChat,美国自建
   # - RULE-SET,Tencent,美国自建
-
-  # AI 分流
-  - GEOSITE,openai,AI
-  - GEOSITE,anthropic,AI
-  - GEOSITE,google-gemini,AI
-  - GEOSITE,xai,AI
 
   # 兜底分流
   - GEOSITE,gfw,全部
