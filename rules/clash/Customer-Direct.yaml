@@ -19,3 +19,13 @@ payload:
   - DOMAIN-SUFFIX,mypt.cc
   - DOMAIN-KEYWORD,shanghailife
   - DOMAIN-KEYWORD,spdblife
+  # Metro 大都会 / 上海地铁
+  - DOMAIN-SUFFIX,bwton.com
+  - DOMAIN-SUFFIX,tenchii.com
+  - DOMAIN-SUFFIX,shmetro.com
+  # Apple
+  - DOMAIN-SUFFIX,apple.com
+  - DOMAIN-SUFFIX,icloud.com
+  - DOMAIN-SUFFIX,icloud-content.com
+  - DOMAIN-SUFFIX,me.com
+  - DOMAIN-SUFFIX,oaiod.com
