@@ -35,6 +35,9 @@ ALLOW = {
     "h5.m.taobao.com", "gw.api.taobao.com", "g.alicdn.com", "img.alicdn.com",
     "api.m.jd.com", "img14.360buyimg.com",
     "pay.pinduoduo.com", "mobile.yangkeduo.com",
+    # 云闪付：tysdk 是 App 启动必经 SDK 主机，被 REJECT 会直接无网络（2026-12-26 实测）。
+    # 只放行这一个主机，不放 95516.com 根域（ads.95516.com 仍拦）。
+    "tysdk.95516.com",
     "apimobile.meituan.com", "p0.meituan.net",
     "api.bilibili.com", "i0.hdslb.com", "upos-sz-mirrorcos.bilivideo.com",
     "aweme.snssdk.com", "api5-normal-c-lf.amemv.com",
