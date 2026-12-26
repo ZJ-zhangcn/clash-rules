@@ -1,4 +1,9 @@
 payload:
+  # 菜鸟/淘宝/闲鱼：mtop 域名解析到阿里海外 IP，GEOIP 判不到 CN，需显式直连
+  - DOMAIN-SUFFIX,cainiao.com
+  - DOMAIN-SUFFIX,taobao.com
+  - DOMAIN-SUFFIX,alicdn.com
+  - DOMAIN-SUFFIX,goofish.com
   # uptime = oracle-a1-1 的 Kuma，公网 A 直连（不在 tailnet）
   - DOMAIN,uptime.942645.xyz
   - DOMAIN-SUFFIX,muyuan.do
