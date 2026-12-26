@@ -92,6 +92,7 @@ IP-CIDR,1.1.1.1/32
 | `Customer-Proxy-HK.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Proxy-HK.lsr) |
 | `Customer-Proxy-US.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Customer-Proxy-US.lsr) |
 | `DNS.lsr` | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/DNS.lsr) |
+| `CN-Direct.lsr`（10.8 万条，Loyalsoldier direct.txt → Loon 格式，替代缺失的 GEOSITE,cn） | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/CN-Direct.lsr) |
 
 ### 通用去广告（域名级，_不针对单个 App_）
 
