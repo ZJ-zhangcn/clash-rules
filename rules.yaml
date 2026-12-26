@@ -492,7 +492,6 @@ rules:
 
   # 直连分流
   - GEOSITE,private,DIRECT
-  - GEOIP,private,DIRECT,no-resolve
   - GEOSITE,google-cn,DIRECT
   - GEOSITE,synology,DIRECT
   - GEOSITE,microsoft,DIRECT
