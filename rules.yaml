@@ -303,14 +303,6 @@ rule-providers:
     proxy: 全部
     path: ./rules/clash/DNS.yaml
     url: "https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/refs/heads/main/rules/clash/DNS.yaml"
-  Customer-AdBlock:
-    type: http
-    behavior: domain
-    interval: 3600
-    format: yaml
-    proxy: 全部
-    path: ./rules/clash/Customer-AdBlock-Full.yaml
-    url: "https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/refs/heads/main/rules/clash/Customer-AdBlock-Full.yaml"
   Customer-Direct:
     type: http
     behavior: classical
@@ -477,7 +469,6 @@ rule-providers:
 # ====================
 rules:
   # 广告过滤
-  - RULE-SET,Customer-AdBlock,REJECT
   - GEOSITE,category-ads-all,REJECT
 
   # 全局禁用 QUIC：必须在域名分流之前，否则已命中域名规则的 UDP/443 会漏过去
