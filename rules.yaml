@@ -191,7 +191,7 @@ FilterTRZJ: &FilterTRZJ "^(?=.*\\b土耳其-自建)(?!.*((?i)回国|校园|游�
 # ====================
 UrlTest_Defaults: &url-test-defaults
   type: url-test
-  interval: 6
+  interval: 300
   tolerance: 20
   lazy: true
   url: "http://www.google.com/blank.html"
@@ -203,7 +203,7 @@ UrlTest_Defaults: &url-test-defaults
 
 Fallback_Defaults: &fallback-defaults
   type: fallback
-  interval: 6
+  interval: 300
   lazy: true
   url: "http://www.google.com/blank.html"
   disable-udp: false
@@ -468,28 +468,33 @@ rule-providers:
 # 规则配置
 # ====================
 rules:
-  # 广告过滤
+  # 1. 广告拦截
   - GEOSITE,category-ads-all,REJECT
 
-  # 全局禁用 QUIC：必须在域名分流之前，否则已命中域名规则的 UDP/443 会漏过去
-  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+  # 2. 私网优先（域名 + IP 都要）
+  - GEOSITE,private,DIRECT
+  - GEOIP,private,DIRECT,no-resolve
 
-  # Customer分流
+  # 3. 自定义 Customer
   - RULE-SET,DNS,全部
-  - RULE-SET,Customer-Proxy-All,全部
-  - RULE-SET,Customer-Proxy-HK,香港自动策略
   - RULE-SET,Customer-Direct,DIRECT
   - RULE-SET,Customer-Proxy-US,美国自建
+  - RULE-SET,Customer-Proxy-HK,香港自动策略
+  - RULE-SET,Customer-Proxy-All,全部
 
-  # 直连分流
-  - GEOSITE,private,DIRECT
+  # 4. 全局禁 QUIC（放在 DNS 之后，避免误杀 DoH3；会连局域网 QUIC 一起拦）
+  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+
+  # 5. 需要代理的微软系，必须在 microsoft 直连之前
+  - RULE-SET,GitHub,美国自建
+
+  # 6. 直连分流
+  - GEOSITE,microsoft@cn,DIRECT
   - GEOSITE,google-cn,DIRECT
   - GEOSITE,synology,DIRECT
-  - GEOSITE,microsoft,DIRECT
-  - DOMAIN-SUFFIX,sharepoint.com,DIRECT
   - RULE-SET,apple,DIRECT
 
-  # 服务分流
+  # 7. 服务分流
   - RULE-SET,ai,AI
   - RULE-SET,SpeedtestIntl,Speedtest国际
   - RULE-SET,Game,游戏选择
@@ -498,18 +503,14 @@ rules:
   - RULE-SET,Disney,美国自建
   - RULE-SET,spotify,美国自建
   - RULE-SET,telegram,全部
+  - GEOIP,telegram,全部 # 补：Telegram 的 DC IP
   - RULE-SET,tiktok,美国自建
-  - RULE-SET,GitHub,美国自建
   - RULE-SET,Google,AI
   - RULE-SET,Bahamut,台湾自动策略
   - RULE-SET,PayPal,家宽链式代理
-  # - RULE-SET,WeChat,美国自建
-  # - RULE-SET,Tencent,美国自建
 
-  # 兜底分流
-  - GEOSITE,gfw,全部
+  # 8. 兜底
   - GEOSITE,cn,DIRECT
+  - GEOSITE,gfw,全部
   - GEOIP,CN,DIRECT,no-resolve
-  # Docker Desktop 不做宿主进程级 DIRECT 兜底：
-  # Mihomo 只能看到 com.docker.backend，无法按容器区分；qB 使用上面的专属 listener。
   - MATCH,全部
