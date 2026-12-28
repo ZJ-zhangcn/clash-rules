@@ -39,11 +39,6 @@ LISTS = (
         "min_rules": 15,
     },
     {
-        "name": "Bahamut",
-        "category": "bahamut",
-        "min_rules": 4,
-    },
-    {
         "name": "GitHub",
         "category": "github",
         "min_rules": 60,

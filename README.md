@@ -82,7 +82,7 @@ M-Team 的站点规则明确「切勿透過代理連接 tracker」，且用境�
 Loon 主配置（`loon.conf`，含个人订阅、节点与证书信息）仅本地使用、不随仓库发布；本仓库只托管它引用的 `.lsr` 规则集。远程规则顺序与 `rules.yaml` 对齐：
 
 1. 私网（`LAN_SPLITTER`）→ 自定义 Customer → GitHub → 直连组（Microsoft-CN / Google-CN / Synology / Apple）→ 服务分流 → CN 兜底；
-2. `Microsoft-CN` / `Google-CN` / `Synology` / `Bahamut` / `GitHub` 由 `scripts/build-geosite-lists.py` 从 MetaCubeX/meta-rules-dat 的 geosite 生成，与 Clash 的 `GEOSITE` 同源。
+2. `Microsoft-CN` / `Google-CN` / `Synology` / `GitHub` 由 `scripts/build-geosite-lists.py` 从 MetaCubeX/meta-rules-dat 的 geosite 生成，与 Clash 的 `GEOSITE` 同源；Bahamut 与 Clash 一样使用 kelee 规则集。
 
 规则文件位于 `rules/loon/`，使用 `.lsr` 后缀：
 
@@ -103,10 +103,9 @@ IP-CIDR,1.1.1.1/32
 | `Microsoft-CN.lsr`（生成，189 条，`microsoft@cn`，对应 Clash `GEOSITE,microsoft@cn`） | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Microsoft-CN.lsr) |
 | `Google-CN.lsr`（生成，112 条，`google-cn`，对应 Clash `GEOSITE,google-cn`） | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Google-CN.lsr) |
 | `Synology.lsr`（生成，20 条，`synology`，对应 Clash `GEOSITE,synology`） | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Synology.lsr) |
-| `Bahamut.lsr`（生成，5 条，`bahamut`，对应 Clash `GEOSITE,bahamut`） | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/Bahamut.lsr) |
-| `GitHub.lsr`（生成，65 条，`github` + `DOMAIN-KEYWORD,github`，对应 Clash `DOMAIN-KEYWORD,github` + `GEOSITE,github`） | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/GitHub.lsr) |
+| `GitHub.lsr`（生成，65 条，`github` + `DOMAIN-KEYWORD,github`，含 npm 域名；对应 Clash 第 5 段 GitHub/npm → `全部`） | [Raw](https://raw.githubusercontent.com/ZJ-zhangcn/clash-rules/main/rules/loon/GitHub.lsr) |
 
-> `Microsoft-CN.lsr` / `Google-CN.lsr` / `Synology.lsr` / `Bahamut.lsr` / `GitHub.lsr` 由脚本生成，请勿手改；内容与 Clash 侧使用的 meta-rules-dat geosite 分类一一对应。
+> `Microsoft-CN.lsr` / `Google-CN.lsr` / `Synology.lsr` / `GitHub.lsr` 由脚本生成，请勿手改；内容与 Clash 侧使用的 meta-rules-dat geosite 分类一一对应。
 
 ## Stash 覆写
 
@@ -155,7 +154,7 @@ IP-CIDR,1.1.1.1/32
 ### 手动转换
 
 ```bash
-# meta-rules-dat geosite → 自建 Loon 规则集（Microsoft-CN / Google-CN / Synology / Bahamut / GitHub）
+# meta-rules-dat geosite → 自建 Loon 规则集（Microsoft-CN / Google-CN / Synology / GitHub）
 python3 scripts/build-geosite-lists.py
 
 # Clash YAML → Loon LSR
@@ -182,5 +181,5 @@ Loon 源插件清单位于 `rules/stash/sources/loon-plugins.json`。其中 `kel
 - Clash 使用 `.yaml`，Loon 使用 `.lsr`，Stash 使用 `.stoverride`。
 - Stash 公共覆写保持在 `rules/stash/` 根目录，避免已有 URL 失效。
 - 生成的 Stash 覆写只使用 Stash 支持的字段；Loon 专属字段不会原样写入。
-- `rules/loon/Microsoft-CN.lsr` / `Google-CN.lsr` / `Synology.lsr` / `Bahamut.lsr` / `GitHub.lsr` 由 `scripts/build-geosite-lists.py` 生成，不要手改。
+- `rules/loon/Microsoft-CN.lsr` / `Google-CN.lsr` / `Synology.lsr` / `GitHub.lsr` 由 `scripts/build-geosite-lists.py` 生成，不要手改。
 - `loon.conf`（含个人订阅、MITM 证书等）仅本地使用，已加入 `.gitignore`，不要提交到公开仓库。
