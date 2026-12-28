@@ -367,6 +367,14 @@ rule-providers:
     proxy: DIRECT
     path: ./rules/YouTube.yaml
     url: "https://rule.kelee.one/Clash/YouTube.yaml"
+  Bahamut:
+    type: http
+    behavior: classical
+    interval: 3600
+    format: yaml
+    proxy: DIRECT
+    path: ./rules/Bahamut.yaml
+    url: "https://rule.kelee.one/Clash/Bahamut.yaml"
 
 # ====================
 # 规则配置
@@ -388,9 +396,12 @@ rules:
   # 4. 全局禁 QUIC：放在 Customer 之后、域名分流之前（会连局域网 QUIC 一起拦）
   - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
 
-  # 5. GitHub（微软系）必须放在 microsoft 直连之前
-  - DOMAIN-KEYWORD,github,美国自建
-  - GEOSITE,github,美国自建
+  # 5. GitHub（微软系）+ npm，必须在 microsoft 直连之前
+  - DOMAIN-KEYWORD,github,全部
+  - DOMAIN-SUFFIX,npmjs.org,全部
+  - DOMAIN-SUFFIX,npmjs.com,全部
+  - DOMAIN-SUFFIX,npm.community,全部
+  - GEOSITE,github,全部
 
   # 6. 直连分流
   - GEOSITE,microsoft@cn,DIRECT
@@ -412,7 +423,7 @@ rules:
   - RULE-SET,tiktok,美国自建
   - GEOSITE,google,全部
   - GEOIP,google,全部,no-resolve
-  - GEOSITE,bahamut,台湾自动策略
+  - RULE-SET,Bahamut,台湾自动策略
   - GEOSITE,paypal,家宽链式代理
 
   # 8. 兜底
