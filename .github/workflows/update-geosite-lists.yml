@@ -1,0 +1,41 @@
+name: Update geosite lists
+
+on:
+  schedule:
+    - cron: "43 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Check builder
+        run: python3 scripts/test_build_geosite_lists.py
+
+      - name: Build Loon geosite lists
+        run: python3 scripts/build-geosite-lists.py
+
+      - name: Verify generated files
+        run: git diff --check
+
+      - name: Commit updates
+        run: |
+          if git diff --quiet -- rules/loon; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rules/loon
+          git commit -m "chore: update generated geosite lists"
+          git push

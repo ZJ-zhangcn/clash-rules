@@ -1,3 +1,5 @@
 .DS_Store
 .ace-tool/
 __pycache__/
+# Loon 主配置（含个人订阅与节点信息）仅本地使用，不提交
+loon.conf
