@@ -41,7 +41,8 @@ LISTS = (
     {
         "name": "GitHub",
         "category": "github",
-        "min_rules": 60,
+        # 上游 2026-12 精简到 43 条（原 60+），阈值只防"抓空/抓坏"，不追上游条数。
+        "min_rules": 30,
         "extra": ("DOMAIN-KEYWORD,github",),
     },
 )
