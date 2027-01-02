@@ -84,6 +84,10 @@ tun:
   dns-hijack:
     - "any:53"
     - "tcp://any:53"
+  # 绕开 TUN 的地址：Oracle A1（qb-wg 的 WireGuard 对端）。
+  # 不排除的话，发往 129.225.144.12 的 UDP 会被 TUN 接管，qb-wg 握手全丢、qB 变 firewalled。
+  route-exclude-address:
+    - 129.225.144.12/32
 
 # 进程识别：当前规则里已无 PROCESS-NAME，保留 strict 以便后续加进程规则；
 # 若想省一点开销可改为 off。
